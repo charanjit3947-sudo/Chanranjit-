@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Charanjit!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle, #1a0826, #09010f);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .scene {
+      position: absolute;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+    }
+
+    .scene.active {
+      display: flex;
+    }
+
+    /* Start Button */
+    #start-btn {
+      padding: 16px 36px;
+      font-size: 1.4rem;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      border: none;
+      color: #fff;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 65, 108, 0.6);
+      transition: transform 0.2s;
+    }
+    #start-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* Scene 1: Heart Joining */
+    .heart-wrapper {
+      position: relative;
+      width: 160px;
+      height: 160px;
+    }
+
+    .heart-half {
+      width: 70px;
+      height: 110px;
+      background: #ff2d55;
+      position: absolute;
+      transition: all 3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .heart-left {
+      border-radius: 70px 70px 0 0;
+      transform: rotate(-45deg);
+      left: -120px;
+      top: 20px;
+      opacity: 0;
+    }
+
+    .heart-right {
+      border-radius: 70px 70px 0 0;
+      transform: rotate(45deg);
+      right: -120px;
+      top: 20px;
+      opacity: 0;
+    }
+
+    .heart-join .heart-left {
+      left: 22px;
+      opacity: 1;
+    }
+
+    .heart-join .heart-right {
+      right: 22px;
+      opacity: 1;
+    }
+
+    /* Scene 2: Countdown */
+    .countdown-text {
+      font-size: 7rem;
+      font-weight: 900;
+      color: #ffcc00;
+      text-shadow: 0 0 30px rgba(255, 204, 0, 0.8);
+      animation: popIn 0.8s ease forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.2); opacity: 0; }
+      70% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    /* Scene 3: Loading */
+    .loader-bar {
+      width: 260px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #ff4b2b;
+      margin-top: 15px;
+    }
+
+    .loader-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff416c, #ffcc00);
+      transition: width 2.5s ease-in-out;
+    }
+
+    /* Scene 4: Letter */
+    .envelope {
+      width: 220px;
+      height: 140px;
+      background: #c0392b;
+      border-radius: 8px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      animation: bounce 1.5s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-12px); }
+    }
+
+    .envelope::before {
+      content: '💌 Click Me';
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    /* Scene 5: Celebration & Cake */
+    .cake-container {
+      cursor: pointer;
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .cake {
+      font-size: 5.5rem;
+      transition: transform 0.3s;
+    }
+
+    .knife {
+      position: absolute;
+      font-size: 3rem;
+      top: -30px;
+      right: -20px;
+      transform: rotate(45deg);
+      transition: transform 0.5s ease;
+    }
+
+    .cut-knife {
+      transform: translate(-45px, 55px) rotate(-20deg);
+    }
+
+    .bday-title {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #ffeb3b;
+      text-shadow: 0 0 20px #ff9800;
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .bday-title.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 38px;
+      height: 52px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+    }
+
+    .spark {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: explode 0.8s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen 0: Start Trigger -->
+  <div class="scene active" id="scene-start">
+    <button id="start-btn">✨ Start Surprise ✨</button>
+  </div>
+
+  <!-- Screen 1: Heart Merge -->
+  <div class="scene" id="scene-heart">
+    <div class="heart-wrapper" id="heart-box">
+      <div class="heart-half heart-left"></div>
+      <div class="heart-half heart-right"></div>
+    </div>
+    <p style="margin-top: 30px; letter-spacing: 2px;">Connecting Hearts...</p>
+  </div>
+
+  <!-- Screen 2: Countdown -->
+  <div class="scene" id="scene-countdown">
+    <div class="countdown-text" id="count-display">3</div>
+  </div>
+
+  <!-- Screen 3: Loading -->
+  <div class="scene" id="scene-loading">
+    <h2>Special Surprise Loading...</h2>
+    <div class="loader-bar">
+      <div class="loader-fill" id="loader-fill"></div>
+    </div>
+  </div>
+
+  <!-- Screen 4: Letter -->
+  <div class="scene" id="scene-letter">
+    <div class="envelope" id="envelope-btn"></div>
+    <p style="margin-top: 20px;">Touch the letter to open!</p>
+  </div>
+
+  <!-- Screen 5: Main Celebration -->
+  <div class="scene" id="scene-celebration">
+    <h1 class="bday-title" id="name-text">🎉 Happy Birthday Charanjit! 🎂</h1>
+    <div class="cake-container" id="cake-box">
+      <div class="knife" id="knife">🔪</div>
+      <div class="cake" id="cake-emoji">🎂</div>
+    </div>
+    <p id="cake-hint" style="color: #ffcc00; font-size: 1.1rem;">Click on the cake to cut!</p>
+  </div>
+
+  <script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(freq, duration, type = 'sine') {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function playCrackerSound() {
+      const bufferSize = audioCtx.sampleRate * 0.4;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.2));
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+      noise.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start();
+    }
+
+    function playBdayTune() {
+      const notes = [261, 261, 293, 261, 349, 329, 261, 261, 293, 261, 392, 349];
+      const step = 0.35;
+      notes.forEach((freq, index) => {
+        setTimeout(() => {
+          playTone(freq, 0.3, 'triangle');
+        }, index * step * 1000);
+      });
+    }
+
+    function switchScene(fromId, toId) {
+      document.getElementById(fromId).classList.remove('active');
+      document.getElementById(toId).classList.add('active');
+    }
+
+    document.getElementById('start-btn').addEventListener('click', () => {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      switchScene('scene-start', 'scene-heart');
+
+      // Step 1: Slow motion heart join
+      setTimeout(() => {
+        document.getElementById('heart-box').classList.add('heart-join');
+        playTone(330, 2.5, 'sine');
+      }, 300);
+
+      // Step 2: 3-2-1 Countdown
+      setTimeout(() => {
+        switchScene('scene-heart', 'scene-countdown');
+        let count = 3;
+        const countDisplay = document.getElementById('count-display');
+        
+        playTone(440, 0.4);
+        
+        const countInterval = setInterval(() => {
+          count--;
+          if (count > 0) {
+            countDisplay.innerText = count;
+            playTone(440, 0.4);
+          } else {
+            clearInterval(countInterval);
+            
+            // Step 3: Loading Bar
+            switchScene('scene-countdown', 'scene-loading');
+            setTimeout(() => {
+              document.getElementById('loader-fill').style.width = '100%';
+              playTone(520, 2.2, 'sawtooth');
+            }, 100);
+
+            // Step 4: Letter
+            setTimeout(() => {
+              switchScene('scene-loading', 'scene-letter');
+              playTone(587, 0.6);
+            }, 2700);
+          }
+        }, 1000);
+      }, 3600);
+    });
+
+    // Step 5: Letter Open Click
+    document.getElementById('envelope-btn').addEventListener('click', () => {
+      playTone(659, 0.5);
+      switchScene('scene-letter', 'scene-celebration');
+    });
+
+    // Step 6: Cake Cutting and Crackers
+    document.getElementById('cake-box').addEventListener('click', () => {
+      const knife = document.getElementById('knife');
+      const cake = document.getElementById('cake-emoji');
+      const title = document.getElementById('name-text');
+      const hint = document.getElementById('cake-hint');
+
+      knife.classList.add('cut-knife');
+      playTone(800, 0.2);
+
+      setTimeout(() => {
+        cake.innerText = '🍰';
+        hint.style.display = 'none';
+        title.classList.add('show');
+        playBdayTune();
+        triggerCelebration();
+      }, 400);
+    });
+
+    function triggerCelebration() {
+      // Crackers burst loop
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          playCrackerSound();
+          createFirework(
+            Math.random() * window.innerWidth,
+            Math.random() * (window.innerHeight * 0.6)
+          );
+        }, i * 400);
+      }
+
+      // Balloons launch
+      const colors = ['#ff416c', '#ff4b2b', '#ffcc00', '#1dd1a1', '#54a0ff', '#f368e0'];
+      for (let i = 0; i < 30; i++) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.style.left = `${Math.random() * 95}vw`;
+        balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        balloon.style.animationDuration = `${3 + Math.random() * 3}s`;
+        balloon.style.animationDelay = `${Math.random() * 2}s`;
+        document.body.appendChild(balloon);
+      }
+    }
+
+    function createFirework(x, y) {
+      const colors = ['#ff0', '#f00', '#0ff', '#0f0', '#f0f', '#fff'];
+      for (let i = 0; i < 24; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        spark.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+        const angle = (Math.PI * 2 * i) / 24;
+        const speed = 40 + Math.random() * 60;
+        spark.style.setProperty('--dx', `${Math.cos(angle) * speed}px`);
+        spark.style.setProperty('--dy', `${Math.sin(angle) * speed}px`);
+
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 800);
+      }
+    }
+  </script>
+</body>
+</html>
